@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nafejl.github.io/redactsnap/sitemap.xml

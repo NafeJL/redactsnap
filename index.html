@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedactSnap - Permanently Redact Sensitive PDFs Locally in Your Browser</title>
+  <meta name="description" content="Permanently black out bank account numbers, SSNs, emails, and private details from PDFs locally in your browser. True pixel flattening removes hidden text layers with zero cloud uploads." />
+  <meta property="og:title" content="RedactSnap - Permanent Pixel-Flattened PDF Redaction (No Upload)" />
+  <meta property="og:description" content="Auto-detect PII and burn solid redaction boxes directly into flattened PDF pixels locally on your computer." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RedactSnap",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web Browser",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "price": "19", "priceCurrency": "USD" }
+    ],
+    "description": "Permanently redact PDFs locally via pixel flattening so hidden text cannot be copied back out."
+  }
+  </script>
+  <script type="module" crossorigin src="./assets/index-DOqh3Gw1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BDDfBVRA.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="logo">
+        <span class="logo-mark">RS</span>
+        <span class="logo-text">RedactSnap</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#editor">Redactor</a>
+        <a href="#why">Why Pixel Flattening</a>
+        <a href="#use-cases">Use Cases</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="header-actions">
+        <span id="pro-badge" class="badge-pro hidden">PRO ACTIVE</span>
+        <button id="btn-open-upgrade" class="btn btn-primary btn-sm">Unlock Pro ($19)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="trust-pill">True pixel-flattened redaction: zero uploads, zero hidden text left behind</div>
+        <h1>Permanently black out sensitive info in PDFs without uploading them.</h1>
+        <p class="hero-sub">
+          Most free PDF tools only draw a black rectangle on top of text, letting anyone copy-paste your hidden bank details or SSN right out. RedactSnap burns redactions into flattened page pixels directly inside your browser.
+        </p>
+      </div>
+    </section>
+
+    <section id="editor" class="editor-section">
+      <div class="container">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button">
+          <input id="file-input" type="file" accept="application/pdf,.pdf" hidden />
+          <div class="dropzone-icon">PDF</div>
+          <div class="dropzone-title">Drop a PDF to redact, or click to select a file</div>
+          <div class="dropzone-sub">Ideal for bank statements, payslips, passport copies, mortgage applications, and contracts. Runs 100% locally.</div>
+          <div class="dropzone-actions">
+            <button id="btn-pick-file" type="button" class="btn btn-primary">Select PDF</button>
+            <button id="btn-load-sample" type="button" class="btn btn-secondary">Try with Sample Payslip PDF</button>
+          </div>
+        </div>
+
+        <div id="status-box" class="alert alert-info hidden"></div>
+
+        <div id="workspace" class="workspace hidden">
+          <div class="editor-grid">
+            <aside class="controls-card">
+              <div class="ctrl-section">
+                <div class="ctrl-title">1. Auto-Detect Sensitive Info (Pro)</div>
+                <div class="chip-grid">
+                  <label class="check-chip"><input type="checkbox" class="pii-type" value="email" checked /> Emails</label>
+                  <label class="check-chip"><input type="checkbox" class="pii-type" value="phone" checked /> Phones</label>
+                  <label class="check-chip"><input type="checkbox" class="pii-type" value="ssn" checked /> US SSN</label>
+                  <label class="check-chip"><input type="checkbox" class="pii-type" value="ni_number" checked /> UK NI</label>
+                  <label class="check-chip"><input type="checkbox" class="pii-type" value="iban" checked /> IBAN</label>
+                  <label class="check-chip"><input type="checkbox" class="pii-type" value="sort_code" checked /> Sort Code</label>
+                  <label class="check-chip"><input type="checkbox" class="pii-type" value="card" checked /> Card No.</label>
+                  <label class="check-chip"><input type="checkbox" class="pii-type" value="custom" checked /> Keywords</label>
+                </div>
+                <input id="custom-keywords" type="text" class="input full-width" placeholder="Custom words (comma separated, e.g. Alex Morgan)" />
+                <button id="btn-auto-detect" type="button" class="btn btn-secondary full-width" style="margin-top:8px">Auto-Detect PII Boxes</button>
+              </div>
+
+              <div class="ctrl-section">
+                <div class="ctrl-title">2. Manual Drag Redaction (Free)</div>
+                <p class="muted" style="margin:0 0 8px">Click and drag anywhere on the document canvas to draw a permanent black box. Click any box below to remove it.</p>
+                <div id="boxes-list" class="boxes-list"></div>
+                <button id="btn-clear-page" type="button" class="btn btn-ghost btn-sm full-width" style="margin-top:8px">Clear Boxes on This Page</button>
+              </div>
+
+              <div class="ctrl-section">
+                <div class="ctrl-title">3. Export Flattened PDF</div>
+                <button id="btn-export-pdf" type="button" class="btn btn-primary full-width">Download Redacted PDF</button>
+                <button id="btn-export-audit" type="button" class="btn btn-secondary btn-sm full-width" style="margin-top:8px">Download Audit Log JSON (Pro)</button>
+                <p class="muted" style="margin:8px 0 0">Output PDF has zero text layer and stripped metadata.</p>
+              </div>
+            </aside>
+
+            <div class="stage-card">
+              <div class="stage-bar">
+                <div class="stage-nav">
+                  <button id="btn-prev-page" type="button" class="btn btn-secondary btn-sm">Prev</button>
+                  <span id="page-indicator" class="page-label">Page 1 of 1</span>
+                  <button id="btn-next-page" type="button" class="btn btn-secondary btn-sm">Next</button>
+                </div>
+                <div class="muted" id="file-label">No file loaded</div>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="pdf-canvas"></canvas>
+                <canvas id="overlay-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="section-light">
+      <div class="container">
+        <h2>Why fake black boxes leak your private data</h2>
+        <p class="section-sub">Standard PDF editors keep your original text sitting invisibly underneath black shapes.</p>
+        <div class="grid-3">
+          <div class="info-card">
+            <h3>1. Zero Server Uploads</h3>
+            <p>Your payslips, passports, and bank statements stay in your browser memory and disappear the second you close the tab.</p>
+          </div>
+          <div class="info-card">
+            <h3>2. True Pixel Flattening</h3>
+            <p>Every page is rasterized onto a clean canvas, solid black boxes are burned into the pixels, and all underlying text objects are destroyed.</p>
+          </div>
+          <div class="info-card">
+            <h3>3. Stripped Metadata</h3>
+            <p>Author names, editing software tags, hidden annotations, and revision histories are left behind when your new PDF is built.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="use-cases" class="section">
+      <div class="container">
+        <h2>Built for everyday privacy tasks</h2>
+        <p class="section-sub">Dedicated local redaction workflows for high-stakes documents:</p>
+        <div class="grid-4">
+          <a class="feature-card" href="./redact/redact-bank-statement-pdf/">
+            <h3>Redact Bank Statement</h3>
+            <p>Hide account numbers, sort codes, and personal spending before sharing proof of funds.</p>
+          </a>
+          <a class="feature-card" href="./redact/redact-payslip-pdf/">
+            <h3>Redact Payslip PDF</h3>
+            <p>Black out NI numbers, tax codes, and employee IDs for rental or mortgage applications.</p>
+          </a>
+          <a class="feature-card" href="./redact/remove-ssn-from-pdf/">
+            <h3>Remove SSN from PDF</h3>
+            <p>Auto-detect and permanently erase US Social Security numbers from tax and HR forms.</p>
+          </a>
+          <a class="feature-card" href="./redact/black-out-text-in-pdf-permanently/">
+            <h3>Black Out PDF Permanently</h3>
+            <p>Guarantee redacted text cannot be highlighted, copied, or recovered by PDF parsers.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section-light">
+      <div class="container">
+        <h2>One-time privacy tool. No recurring traps.</h2>
+        <p class="section-sub">Redact page 1 manually for free right now. Unlock Pro once for multi-page documents and automatic PII scanning.</p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tier">Free</div>
+            <div class="price-amount">$0</div>
+            <div class="price-desc">Permanent redaction for single-page documents.</div>
+            <ul class="price-list">
+              <li>Manual drag-to-redact on Page 1</li>
+              <li>True pixel-flattened PDF export</li>
+              <li>Metadata stripped automatically</li>
+              <li>100% offline browser privacy</li>
+            </ul>
+            <a href="#editor" class="btn btn-secondary full-width">Use Free Now</a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-tag">Best Value</div>
+            <div class="price-tier">Pro Lifetime Pass</div>
+            <div class="price-amount">$19 <span>once</span></div>
+            <div class="price-desc">Pay once, keep forever on your device.</div>
+            <ul class="price-list">
+              <li>Unlimited multi-page PDF redaction</li>
+              <li>1-click Auto-Detect PII (SSN, NI, IBAN, Cards, Emails)</li>
+              <li>Custom keyword auto-redaction</li>
+              <li>High-DPI 2x flattened export</li>
+              <li>Redaction Audit Log JSON export</li>
+            </ul>
+            <button id="btn-buy-lifetime" type="button" class="btn btn-primary full-width">Get Lifetime Pro ($19)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>RedactSnap</strong> by SnapTools: Local pixel-flattened PDF redaction. Zero cloud uploads. 14-day refund guarantee.</div>
+      <button id="btn-open-license" type="button" class="link-btn">Enter License Key</button>
+    </div>
+  </footer>
+
+  <div id="upgrade-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Unlock RedactSnap Pro</h3>
+        <button id="btn-close-upgrade" type="button" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <p class="muted">Unlock unlimited multi-page flattening, 1-click Auto-Detect PII, custom keyword redaction, and high-DPI 2x exports. Your license key is emailed immediately after checkout.</p>
+      <button id="modal-buy-lifetime" type="button" class="btn btn-primary full-width" style="margin:12px 0">Buy Lifetime Pro ($19 once)</button>
+      <div id="checkout-notice" class="alert alert-info hidden"></div>
+      <hr class="divider" />
+      <label class="label" for="license-input">Have a RedactSnap Pro license key?</label>
+      <div class="inline-form">
+        <input id="license-input" type="text" class="input" placeholder="RSPRO-XXXX-XXXX-XXXX" />
+        <button id="btn-activate-key" type="button" class="btn btn-primary">Activate</button>
+      </div>
+      <div id="license-msg" class="muted"></div>
+    </div>
+  </div>
+
+</body>
+</html>
